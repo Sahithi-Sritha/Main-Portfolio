@@ -10,8 +10,22 @@ if (typeof window !== 'undefined') {
     gsap.registerPlugin(ScrollTrigger);
 }
 
+// Achievement type
+interface AchievementData {
+    icon: string | null;
+    iconInvert?: boolean;
+    isAward?: boolean;
+    awardIcon?: string;
+    isCommunity?: boolean;
+    communityIcon?: string;
+    date: string;
+    dateEnd?: string | null;
+    title: string;
+    description: string;
+}
+
 // Achievement data
-const achievements = [
+const achievements: AchievementData[] = [
     {
         icon: null,
         isAward: true,
@@ -130,19 +144,6 @@ export default function Achievements() {
             </div>
         </section>
     );
-}
-
-interface AchievementData {
-    icon: string | null;
-    iconInvert?: boolean;
-    isAward?: boolean;
-    awardIcon?: string;
-    isCommunity?: boolean;
-    communityIcon?: string;
-    date: string;
-    dateEnd: string | null;
-    title: string;
-    description: string;
 }
 
 function AchievementCard({ achievement }: { achievement: AchievementData }) {
